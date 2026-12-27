@@ -1,26 +1,17 @@
-/* Карточка профиля как на скриншоте */
-.profile-card {
-  background: linear-gradient(135deg, #ff9800, #f57c00);
-  border-radius: 20px; padding: 20px; color: #121212; margin-bottom: 20px;
-  box-shadow: 0 8px 20px rgba(245, 124, 0, 0.25);
-}
-.user-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-.avatar { width: 42px; height: 42px; background: #121212; color: #ff9800; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; }
-.balance-label { font-size: 13px; opacity: 0.8; font-weight: 600; }
-.balance-val { font-size: 32px; font-weight: 800; margin-top: 2px; }
-
-/* Сетка карточек */
-.section-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.card { background: #1e1e1e; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
-.card-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
-.card-desc { font-size: 12px; color: #aaa; margin-bottom: 12px; }
-.btn { background: #ff9800; color: #121212; border: none; padding: 10px; border-radius: 12px; font-weight: 700; width: 100%; cursor: pointer; }
-.btn:active { opacity: 0.8; }
-
-/* Нижнее меню */
-.nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1a1a; display: flex; justify-content: space-around; padding: 12px 0; border-top: 1px solid #2a2a2a; }
-.nav-item { color: #888; font-size: 12px; text-align: center; cursor: pointer; }
-.nav-item.active { color: #ff9800; font-weight: bold; }
-.tab { display: none; }
-.tab.active { display: block; }
+<div class="section-title">Популярные скины</div>
+<div class="grid">
+  <div class="card">
+    <div>
+      <div class="card-title">AK-47 | Ледяной уголь</div>
+      <div class="card-desc">Прямо с завода</div>
+    </div>
+    <button class="btn" onclick="buySkin('AK-47 Ледяной уголь (20 BYN)')">20 BYN</button>
+  </div>
+  <div class="card">
+    <div>
+      <div class="card-title">AWP | Азимов</div>
+      <div class="card-desc">После полевых</div>
+    </div>
+    <button class="btn" onclick="buySkin('AWP Азимов (45 BYN)')">45 BYN</button>
+  </div>
+</div>
