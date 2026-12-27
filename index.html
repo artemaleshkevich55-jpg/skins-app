@@ -1,17 +1,74 @@
-<div class="section-title">Популярные скины</div>
-<div class="grid">
-  <div class="card">
-    <div>
-      <div class="card-title">AK-47 | Ледяной уголь</div>
-      <div class="card-desc">Прямо с завода</div>
+XML
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>Магазин скинов</title><script src="https://telegram.org"></script><style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: #121212; color: #fff; padding: 16px; padding-bottom: 80px; }
+    .profile-card {
+      background: linear-gradient(135deg, #ff9800, #f57c00);
+      border-radius: 20px; padding: 20px; color: #121212; margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(245, 124, 0, 0.25);
+    }
+    .user-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .avatar { width: 42px; height: 42px; background: #121212; color: #ff9800; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; }
+    .balance-label { font-size: 13px; opacity: 0.8; font-weight: 600; }
+    .balance-val { font-size: 32px; font-weight: 800; margin-top: 2px; }
+    .section-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { background: #1e1e1e; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .card-desc { font-size: 12px; color: #aaa; margin-bottom: 12px; }
+    .btn { background: #ff9800; color: #121212; border: none; padding: 10px; border-radius: 12px; font-weight: 700; width: 100%; cursor: pointer; }
+    .btn:active { opacity: 0.8; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1a1a; display: flex; justify-content: space-around; padding: 12px 0; border-top: 1px solid #2a2a2a; }
+    .nav-item { color: #888; font-size: 12px; text-align: center; cursor: pointer; }
+    .nav-item.active { color: #ff9800; font-weight: bold; }
+    .tab { display: none; }
+    .tab.active { display: block; }
+  </style></head><body><div id="home" class="tab active">
+    <div class="profile-card">
+      <div class="user-row">
+        <div class="avatar" id="user-letter">U</div>
+        <div>
+          <div style="font-weight: 700; font-size: 16px;" id="user-name">Пользователь</div>
+          <div style="font-size: 12px; opacity: 0.8;">Статус: Bronze</div>
+        </div>
+      </div>
+      <div class="balance-label">Ваш баланс</div>
+      <div class="balance-val">0,00 BYN</div>
     </div>
-    <button class="btn" onclick="buySkin('AK-47 Ледяной уголь (20 BYN)')">20 BYN</button>
-  </div>
-  <div class="card">
-    <div>
-      <div class="card-title">AWP | Азимов</div>
-      <div class="card-desc">После полевых</div>
-    </div>
-    <button class="btn" onclick="buySkin('AWP Азимов (45 BYN)')">45 BYN</button>
-  </div>
-</div>
+XML
+    <div class="section-title">Популярные скины</div>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-title">AK-47 | Ледяной уголь</div>
+          <div class="card-desc">Прямо с завода</div>
+        </div>
+        <button class="btn" onclick="buySkin('AK-47 Ледяной уголь (20 BYN)')">20 BYN</button>
+      </div>
+      <div class="card">
+        <div>
+          <div class="card-title">AWP | Азимов</div>
+          <div class="card-desc">После полевых</div>
+        </div>
+        <button class="btn" onclick="buySkin('AWP Азимов (45 BYN)')">45 BYN</button>
+      </div>
+    </div></div>
+XML
+  <div id="rules" class="tab">
+    <div class="section-title">Правила магазина</div>
+    <div class="card" style="line-height: 1.5; color: #ccc; font-size: 14px;">
+      1. Выберите нужный скин и нажмите на кнопку с ценой.<br><br>
+      2. Скин передаётся через трейд-ссылку Steam в течение 5 минут после оплаты.
+    </div></div>
+XML
+  <div class="nav">
+    <div class="nav-item active" onclick="switchTab('home', this)">🏠 Главная</div>
+    <div class="nav-item" onclick="switchTab('rules', this)">📄 Правила</div></div>
+XML
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+    if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      const user = tg.initDataUnsafe.user;
+      document.getElementById('user-name').innerText = user.first_name + (user.last_name ? ' ' + user.last_name : '');
+      document.
